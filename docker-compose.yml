@@ -1,0 +1,17 @@
+services:
+  portal-os:
+    build: .
+    container_name: portal-os
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7681:7681"
+    volumes:
+      - portal-workspace:/workspace
+      - portal-ssh:/home/portal/.ssh
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  portal-workspace:
+  portal-ssh:
